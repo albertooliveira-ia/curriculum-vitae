@@ -204,34 +204,22 @@ i {
 }
 
 @media print {
-  /* Obliga a imprimir los colores de fondo y sombras */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  /* Ajusta el tamaño de la página a A4 sin márgenes extraños */
   @page {
     size: A4;
-    margin: 0;
+    margin: 0; /* Elimina los márgenes del navegador que causan la 2ª hoja */
   }
 
   body {
     margin: 0;
     padding: 0;
-    background-color: white !important;
+    -webkit-print-color-adjust: exact;
   }
 
-  /* Asegura que el contenedor principal ocupe todo el ancho */
+  /* Ajuste de escala para que no se "coma" el lateral */
   .container, .main-wrapper { 
     width: 100% !important;
-    max-width: 100% !important;
-    box-shadow: none !important;
-    margin: 0 !important;
-  }
-
-  /* Evita que se corten secciones a mitad de página */
-  section, .project-card, .experience-item {
-    page-break-inside: avoid;
+    height: 100vh !important; /* Fuerza a que ocupe el alto de la pantalla/página */
+    max-width: 210mm; /* Ancho exacto A4 */
+    overflow: hidden; /* Evita que cualquier elemento cree una página extra */
   }
 }
